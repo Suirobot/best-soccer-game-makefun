@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Derby — five-a-side arcade football</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #101216; min-height: 100%; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: system-ui, sans-serif; }
+  canvas { width: min(98vw, 1280px); height: auto; display: block; box-shadow: 0 12px 48px rgba(0,0,0,0.55); }
+  p { color: #8b93a1; font-size: 13px; margin: 10px 0 14px; text-align: center; }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="800"></canvas>
+<p>Pocket Derby — WASD/arrows to move, SHIFT to sprint, J to pass, hold K or the mouse to charge a shot, L to tackle, P to pause.</p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
