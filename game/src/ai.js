@@ -56,11 +56,7 @@ export function tacticalTarget(player, state) {
 
   if (player.role === 'GK') {
     const goal = ownGoal(player.team);
-    const y = Math.max(
-      PITCH.top + PITCH.bottom - PITCH.sixHalf * 2 - goal.y + goal.y, // placeholder, replaced below
-      0,
-    );
-    void y;
+    // Track the ball's lane, but never wander outside the six-yard span.
     const clampedY = Math.min(
       goal.y + PITCH.sixHalf - 14,
       Math.max(goal.y - PITCH.sixHalf + 14, ball.y),
@@ -177,10 +173,13 @@ export function aiControl(state, teamIndex, brain, rng) {
 
     const goalDist = dist(me, goal);
     const underPressure = foeDist < 58;
+    // Placement beats power: aim for the corner away from the keeper.
+    const keeper = goalkeeperOf(state.players, 1 - teamIndex);
+    const farSide = keeper && keeper.y > goal.y ? -1 : 1;
     if (goalDist < 235 && brain.shootTimer <= 0) {
       control.shootPower = 0.55 + rng() * 0.4;
       control.aimX = goal.x;
-      control.aimY = goal.y + (rng() * 64 - 32);
+      control.aimY = goal.y + farSide * (30 + rng() * 22);
       brain.shootTimer = 1.4;
     } else if (underPressure && brain.passTimer <= 0 && rng() < 0.75) {
       control.pass = true;
@@ -188,7 +187,7 @@ export function aiControl(state, teamIndex, brain, rng) {
     } else if (goalDist < 330 && brain.shootTimer <= 0 && rng() < 0.012) {
       control.shootPower = 0.8; // the odd long-range effort keeps keepers honest
       control.aimX = goal.x;
-      control.aimY = goal.y + (rng() * 80 - 40);
+      control.aimY = goal.y + farSide * (24 + rng() * 30);
       brain.shootTimer = 2.2;
     }
     return control;

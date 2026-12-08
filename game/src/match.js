@@ -166,7 +166,9 @@ function doTackle(state, team) {
   tackler.tackleTimer = PLAYER.tackleCooldown;
   const reach = Math.hypot(carrier.x - tackler.x, carrier.y - tackler.y);
   state.events.push('tackle');
-  if (reach > PLAYER.tackleRange + BALL.dribbleOffset) {
+  // Reach is measured to the carrier; the ball rides up to ~28px ahead of
+  // a sprinting carrier (see ball.js knock-ahead), so allow for that.
+  if (reach > PLAYER.tackleRange + BALL.dribbleOffset + 12) {
     tackler.stunTimer = 0.3; // lunged at air
     return;
   }

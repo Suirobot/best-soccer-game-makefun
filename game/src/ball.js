@@ -42,10 +42,14 @@ export function strikeBall(ball, dirX, dirY, speed, lift) {
 /** Advance the free ball one step; returns 'post' when it rattles the woodwork. */
 export function stepBall(ball, dt) {
   if (ball.owner) {
-    // Dribbling: the ball rides just ahead of the carrier's facing.
+    // Dribbling: the ball rides ahead of the carrier's boots, and the
+    // faster they run the further it knocks ahead of them — sprinting is
+    // quicker but looser, so a defender's tackle reaches it more easily.
     const owner = ball.owner;
-    ball.x = owner.x + owner.faceX * BALL.dribbleOffset;
-    ball.y = owner.y + owner.faceY * BALL.dribbleOffset;
+    const pace = Math.hypot(owner.vx, owner.vy);
+    const offset = BALL.dribbleOffset + pace * 0.05;
+    ball.x = owner.x + owner.faceX * offset;
+    ball.y = owner.y + owner.faceY * offset;
     ball.vx = owner.vx;
     ball.vy = owner.vy;
     ball.z = 0;

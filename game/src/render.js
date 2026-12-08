@@ -47,14 +47,13 @@ function drawCrowd(ctx, state, time) {
     ctx.arc(fan.x, fan.y - hop, 3.1, 0, Math.PI * 2);
     ctx.fill();
   }
-  // Stand fascia boards with the game's own name.
+  // One fascia board under the pitch carries the game's name; the band
+  // above the pitch stays clear for the scoreboard and its clock pill.
   ctx.fillStyle = '#15171c';
-  ctx.fillRect(0, PITCH.top - 34, VIEW.width, 22);
   ctx.fillRect(0, PITCH.bottom + 12, VIEW.width, 22);
   ctx.fillStyle = '#f5d90a';
   ctx.font = 'bold 13px system-ui, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('P O C K E T   D E R B Y', VIEW.width / 2, PITCH.top - 19);
   ctx.fillText('P O C K E T   D E R B Y', VIEW.width / 2, PITCH.bottom + 27);
 }
 
